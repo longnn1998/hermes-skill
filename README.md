@@ -8,6 +8,16 @@ Bộ skill dùng chung cho Hermes Agent của team (Cartoon for Dogs / dog-TV).
 |-------|-------|
 | `gommo-79ai-video-image` | Tạo ảnh (Nano Banana...) + video (Veo 3.1...) qua API 79AI (api.gommo.net). Cần env `GOMMO_TOKEN` riêng của mỗi người. |
 
+## Cấu trúc
+
+```
+hermes-skill/
+└── skills/
+    └── gommo-79ai-video-image/     # skill nằm trong skills/ (chuẩn Hermes tap)
+        ├── SKILL.md
+        └── scripts/gommo_generate.py
+```
+
 ## Cài đặt
 
 ```bash
