@@ -1,0 +1,14 @@
+# Bảo vệ khỏi lỡ commit secret / rác
+.env
+.env.*
+*.token
+*_token.txt
+__pycache__/
+*.pyc
+# Không commit media output
+*.mp4
+*.png
+*.jpg
+*.jpeg
+*.webp
+!images/*.png
