@@ -12,3 +12,4 @@ __pycache__/
 *.jpeg
 *.webp
 !images/*.png
+.hermes-tmp*/
