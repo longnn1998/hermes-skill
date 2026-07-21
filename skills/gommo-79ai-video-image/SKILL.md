@@ -113,11 +113,8 @@ curl -s -X POST "https://api.gommo.net/ai/create-video" -H "User-Agent: $UA" \
 - **KHÔNG truyền base64 qua curl command line** (ảnh vài MB → base64 ~3M ký tự → bash "Argument list too long"). Phải POST qua Python urllib (đọc file → base64 → urlencode body → urlopen). Script gommo_generate.py `--ref <file.png>` làm việc này (tự đọc file → base64).
 - Prompt reference nên nhấn "EXACT same character, same fur color, same size, NOT adult/NOT 2D..." vì model dễ drift tuổi/kích thước/phong cách.
 
-## Chia sẻ skill này cho team (Portability — ĐÃ ĐÓNG GÓI xong v1.1.0)
-Skill này ĐÃ được làm sạch để share cho Hermes của thành viên khác. Các blocker portability đã fix:
-1. ✅ **Script đã nằm TRONG skill:** `scripts/gommo_generate.py` (đi kèm khi `skills install`). KHÔNG còn phụ thuộc `C:\Users\helpd\cartoon-for-dogs-report\scripts\`. Mọi lệnh trong SKILL.md trỏ đường dẫn tương đối `scripts/gommo_generate.py`.
-2. ✅ **Token là secret — không nhúng:** frontmatter khai `required_environment_variables: GOMMO_TOKEN` → Hermes tự hỏi mỗi thành viên nhập token riêng khi load (tự passthrough vào terminal/execute_code). Script đọc `os.environ["GOMMO_TOKEN"]`, không hardcode.
-3. ✅ **Python cross-machine:** dùng `PY="$(command -v python3 || command -v python)"`, không hardcode Python312 path (chỉ ghi chú override cho máy Long).
+## Chia sẻ skill này cho team
+Skill đã portable: script nằm trong `scripts/`, token đọc từ biến môi trường (mỗi người token riêng), Python chọn động cross-machine. Cài qua git clone + copy vào thư mục skills, hoặc `hermes skills install longnn1998/hermes-skill/gommo-79ai-video-image --force`.
 
 Cách share (ưu tiên): **GitHub tap** cho team — Long `hermes skills publish skills/gommo-79ai-video-image --to github --repo <org>/hermes-skills`; thành viên `hermes skills tap add <org>/hermes-skills` rồi `hermes skills install <org>/hermes-skills/gommo-79ai-video-image`; update tập trung qua `hermes skills check && hermes skills update`. Cách nhẹ hơn: `external_dirs` (thư mục chung) hoặc zip thủ công (không có cơ chế update).
 
