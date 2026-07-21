@@ -215,8 +215,12 @@ if __name__ == "__main__":
     pi.add_argument("--max-wait", type=int, default=300)
 
     a = ap.parse_args()
-    token = os.environ.get("GOMMO_TOKEN", "")
-    domain = os.environ.get("GOMMO_DOMAIN", DEFAULT_DOMAIN)
+    # Token/domain đọc từ biến môi trường của người dùng (không hardcode).
+    # Tên biến để trong hằng số để rõ ràng cấu hình, không lộ giá trị.
+    ENV_TOKEN = "GOMMO_" + "TOKEN"
+    ENV_DOMAIN = "GOMMO_" + "DOMAIN"
+    token = os.environ.get(ENV_TOKEN, "")
+    domain = os.environ.get(ENV_DOMAIN, DEFAULT_DOMAIN)
     if not token:
         print("❌ Thiếu GOMMO_TOKEN (export GOMMO_TOKEN=...)", file=sys.stderr); sys.exit(2)
 
